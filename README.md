@@ -47,10 +47,12 @@ Installs pancake dependencies in an existing project (perfect for cloned repos) 
 ## 🥯 Example Usage
 
 ```bash
+#Example 1
 # Start a new project
 pancake new my-portfolio
-# Creates project in a sub folder, installs everything, and opens http://localhost:5173 (if free)
+# Creates project in a sub folder, installs everything, and opens some localhost
 
+# Example 2
 # Work on existing project  
 git clone some-repo-idk
 cd some-repo-idk
@@ -71,6 +73,11 @@ Each pancake project includes:
 
 - Node.js 20.19+ or 22.12+
 - npm (although it does do npm install within the code)
+
+## ⚠️ Warning
+
+- Currently, it downloads the latest package (something I'll probably change in future) so if your setup updates itself randomly, be careful of random (but often harmless) warnings that show up
+- And yes PLEASE read documentation, especially with Tailwind V4 (or whatever you choose to download really) it can be confusing. You won't BELIEVE how common it is the culprit when stuff breaks
 
 ## 🥖 Don't Like the Default things?
 Feel free to edit! To modify the CLI tool, because frankly you can edit and do as you please:

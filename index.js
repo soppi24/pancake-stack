@@ -231,7 +231,15 @@ export default defineConfig({
     const cssPath = './src/index.css';
     if (includeTemplateFiles || !fs.existsSync(cssPath)) {
         console.log(chalk.cyan('🎂 Setting up Tailwind CSS...'));
-        const indexCSS = `@import "tailwindcss";`;
+        const indexCSS =
+            `@import "tailwindcss"; 
+
+            /*noinspection CssInvalidAtRule*/
+            @theme {
+               --color-main-color: #dbb077;
+               --color-hover-color: #cba87a;
+               --color-reg-color: #c7b193;
+            }`;
         fs.writeFileSync(cssPath, indexCSS);
         console.log(chalk.green('🍯 Updated src/index.css'));
     } else {
@@ -243,16 +251,16 @@ export default defineConfig({
     if (includeTemplateFiles) {
         console.log(chalk.cyan('🥄 Creating sample component...'));
 
-        const appJSX = `import { useState } from 'react'
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom'
+        const appJSX = `import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom'
+/* eslint-disable no-unused-vars */
 import { motion } from 'framer-motion'
 import './App.css'
 
 function HomePage() {
-  const [count, setCount] = useState(0)
+
 
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
@@ -262,23 +270,11 @@ function HomePage() {
         <h1 className="text-3xl font-bold text-gray-800 mb-2">
           🥞 Welcome to Pancake Stack!
         </h1>
-        <p className="text-gray-600">Your delicious web development starter</p>
-      </div>
-      
-      <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 shadow-md hover:shadow-lg mb-6"
-        onClick={() => setCount((count) => count + 1)}
-      >
-        Count is {count}
-      </motion.button>
-      
-      <div className="space-y-2 text-sm text-gray-600">
-        <div>🧈 Vite + React</div>
-        <div>🎂 Tailwind CSS</div>
-        <div>🍰 Framer Motion</div>
-        <div>🥄 React Router</div>
+        <p className="text-gray-600">Your tasty little web development
+          starter</p>
+        <p className="text-gray-600">You LITERALLY made it far, seeing this
+          page, think how much more you can do!</p>
+        <p className="text-gray-600">Feel free to delete this start code, and go on your way!</p>
       </div>
     </motion.div>
   )
@@ -286,18 +282,18 @@ function HomePage() {
 
 function AboutPage() {
   return (
-    <motion.div 
-      initial={{ opacity: 0, x: 20 }}
+      <motion.div
+          initial={{opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.6 }}
       className="text-center"
     >
       <h1 className="text-3xl font-bold text-gray-800 mb-6">About Pancake</h1>
       <div className="space-y-4 text-gray-600">
-        <p>Your delicious web development (sort of) stack! 🥞</p>
+        <p>A (sort of) stack to get your project up and running! Customizable too!🥞</p>
         <p>Includes everything you need to build modern, beautiful, and interactive web applications.</p>
         <div className="bg-gray-50 p-4 rounded-lg">
-          <h3 className="font-semibold mb-2">Stack includes:</h3>
+          <h3 className="font-semibold mb-2">Serving you</h3>
           <ul className="text-sm space-y-1">
             <li>🧈 Vite for lightning-fast development</li>
             <li>🍫 React for component-based UI</li>
@@ -314,18 +310,18 @@ function AboutPage() {
 function App() {
   return (
     <Router>
-      <div className="min-h-screen bg-gradient-to-br from-blue-400 to-purple-600 flex items-center justify-center">
+      <div className="min-h-screen bg-main-color flex items-center justify-center">
         <div className="bg-white rounded-lg shadow-xl p-8 max-w-lg w-full mx-4">
           <nav className="flex justify-center gap-4 mb-8">
             <Link 
               to="/" 
-              className="px-4 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors font-medium"
+              className="px-4 py-2 text-white rounded-lg bg-reg-color hover:bg-hover-color transition-colors font-medium"
             >
               Home
             </Link>
             <Link 
               to="/about" 
-              className="px-4 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors font-medium"
+              className="px-4 py-2 text-white rounded-lg bg-reg-color hover:bg-hover-color transition-colors font-medium"
             >
               About
             </Link>
